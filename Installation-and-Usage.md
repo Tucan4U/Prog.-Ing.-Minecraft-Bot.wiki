@@ -5,7 +5,7 @@
 * Node.js (v24 or higher)
 * npm (comes with Node.js)
 * Minecraft Java Edition
-* A running Minecraft server
+* Running local server on port 25565 (or other based on config file) or a running Minecraft server
 
 ---
 
@@ -14,8 +14,8 @@
 1. Clone the repository and navigate into it:
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot.git
+cd Prog.-Ing.-Minecraft-Bot
 ```
 
 2. Install dependencies:
@@ -46,9 +46,9 @@ node main.js
 
 ### Usage
 
-* The bot currently executes **specific tasks on demand**
+* The bot currently executes **specific tasks on command**
 * Each function (gathering, crafting, exploring) must be triggered manually with chat command
-* For detailed functions check the page [Bot's functionalitites](Bot's-funcionalities)
+* For detailed functions check the page [Bot Functionalities](Bot-Functionalities)
 
 Example of current command:
 
@@ -73,7 +73,7 @@ In future versions, the bot will use a **Behavior Tree (BT)** to:
 * Prioritize survival (eating, escaping danger)
 * Assist the player intelligently
 
-Example future command:
+Example of possible final command:
 
 ```
 "Complete the game"
