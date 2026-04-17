@@ -13,7 +13,7 @@
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot
+git clone https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot.git
 cd Prog.-Ing.-Minecraft-Bot
 ```
 
@@ -49,9 +49,9 @@ Bot should connect to the server and appear in the game.
 
 ### Usage
 
-* The bot currently executes **specific tasks on demand**
+* The bot currently executes **specific tasks on command**
 * Each function (gathering, crafting, exploring) must be triggered manually with chat command
-* For detailed functions check the page [Bot's Functionalitites](Bot's-funcionalities)
+* For detailed functions check the page [Bot Functionalities](Bot-Functionalities)
 
 Example of current command:
 
@@ -76,7 +76,7 @@ In future versions, the bot will use a **Behavior Tree (BT)** to:
 * Prioritize survival (eating, escaping danger)
 * Assist the player intelligently
 
-Example future command:
+Example of possible final command:
 
 ```
 "Complete the game"
