@@ -1,34 +1,30 @@
 # Work Breakdown Structure (WBS) & PERT Diagrams
 
-This page combines the **project structure (WBS)** and the **task dependencies (PERT diagrams)** to provide a complete overview of how the project is organized and executed.
+This page presents the **project structure** and **task planning** for the Minecraft Bot project. It combines the **Work Breakdown Structure (WBS)** and **PERT diagrams** to show how the project is organized and how tasks depend on each other.
 
 ---
 
 ## Work Breakdown Structure (WBS)
 
-The project is divided into three main modules:
+The project is divided into three major phases/modules, corresponding to the main dimensions in Minecraft:
 
 ### 🌳 1. Overworld
-- Gather basic resources (wood, stone, iron)
-- Craft tools and equipment
-- Collect and manage food
-- Prepare for Nether entry
-
----
+- Gather basic resources (logs, stone, iron)
+- Craft essential tools and armor
+- Manage food and inventory
+- Prepare equipment for entering the Nether
 
 ### 🔥 2. Nether
-- Enter the Nether
-- Locate a Nether Fortress
-- Defeat blazes and collect blaze rods
-- Trade with Piglins to gather ender pearls
+- Locate and enter the Nether
+- Find a Nether Fortress
+- Defeat Blazes and collect Blaze Rods
+- Trade with Piglins to obtain Ender Pearls
 - Craft Eyes of Ender
 
----
-
 ### 🐉 3. End
-- Prepare for combat
-- Locate the Stronghold
+- Locate a Stronghold
 - Activate the End Portal
+- Prepare for the final battle
 - Destroy End Crystals
 - Defeat the Ender Dragon
 
@@ -38,30 +34,42 @@ The project is divided into three main modules:
 
 ### Overview
 
-PERT diagrams represent:
+PERT diagrams illustrate:
 - Task dependencies
-- Execution order
+- Execution sequence
+- Estimated duration of tasks
 - Critical paths
 
-We created **three PERT diagrams**, one for each module:
+We have created **three separate PERT diagrams**, one for each major module:
 - Overworld
 - Nether
 - End
+---
+## Where to find the diagrams
+
+All PERT diagrams and WBS documents are located in the [`docs/`](../Docs/) folder:
+
+- **[Work Breakdown Structure (WBS)](../Docs/Final-WBS-1.0.png)**
+- **[Overworld PERT](../Docs/PERT-Overworld.png)**
+- **[Nether PERT](../Docs/PERT-Nether.md)**
+- **[End PERT](../Docs/PERT-End.md)**
 
 ---
 
 ## Relationship Between WBS and PERT
 
-- The **WBS defines _what_ needs to be done** --> structure
-- The **PERT diagrams define _the order_ of executing the tasks** --> workflow
+- The **WBS** defines **what** needs to be done (project structure and breakdown).
+- The **PERT diagrams** define **when and in what order** tasks should be executed (workflow and dependencies).
+
+Together they provide both the hierarchy and the flow of the project.
 
 ---
 
-## Current task representation
+## Current Implementation Note
 
-The PERT diagrams reflect the **current task-based implementation**, where:
-- Tasks are executed sequentially
-- No dynamic prioritization exists
-- Basically the _big picture_ thought process of completing the game
+The PERT diagrams currently reflect the **sequential, task-based approach** we are using in the early stages of development:
+- Tasks are executed one after another
+- There is no dynamic decision-making yet
+- This represents the "big picture" plan for completing the game
 
----
+In future versions, the Behaviour Tree system will introduce dynamic prioritization and autonomous decision-making, moving beyond this fixed sequential structure.

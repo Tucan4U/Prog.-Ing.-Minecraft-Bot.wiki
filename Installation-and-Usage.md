@@ -3,28 +3,27 @@
 ### Prerequisites
 
 * Node.js (v24 or higher)
-* npm (comes with Node.js)
-* Minecraft Java Edition
-* A running Minecraft server
+* Minecraft Java Edition **1.21.11**
+* Running Minecraft server (LAN or dedicated) on port **25565**
 
 ---
 
 ### Setup & Run
 
-1. Clone the repository and navigate into it:
+1. **Clone the repository**
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot
+cd Prog.-Ing.-Minecraft-Bot
 ```
 
-2. Install dependencies:
+2. **Install dependencies:**
 
 ```bash
 npm install
 ```
 
-3. Configure the bot (in `main.js` or your config file):
+3. **Configure the bot** (in `main.js`):
 
 ```js
 const bot = mineflayer.createBot({
@@ -34,13 +33,17 @@ const bot = mineflayer.createBot({
 })
 ```
 
-3,5. If you plan to play on local you must make sure the server is open to LAN.
+4. **Start Minecraft server**
+* Start your Minecraft server and **open it to LAN**, or 
+* Run a dedicated server on `localhost:25565`
 
-4. Start the bot:
+5. **Start the bot**
 
 ```bash
 node main.js
 ```
+
+Bot should connect to the server and appear in the game.
 
 ---
 
@@ -48,7 +51,7 @@ node main.js
 
 * The bot currently executes **specific tasks on demand**
 * Each function (gathering, crafting, exploring) must be triggered manually with chat command
-* For detailed functions check the page [Bot's functionalitites](Bot's-funcionalities)
+* For detailed functions check the page [Bot's Functionalitites](Bot's-funcionalities)
 
 Example of current command:
 
