@@ -125,6 +125,22 @@ The bot searches for a regular (unsheard) pumpkin. It then checks if it has shea
 - The bot must already be close enough — if the pumpkin is far, it may fail to interact with it correctly
 ---
 
+#### `break the pumpkin`
+The bot searches for a carved pumpkin block, navigates to it, and digs it — causing it to drop as an item which the bot then picks up automatically by walking over it.
+
+**Current limitations:**
+- If the dropped item lands too far away, the bot may fail to pick it up automatically
+- Depends on chunk loading — carved pumpkins in unloaded chunks will not be detected
+---
+
+#### `put the pumpkin on`
+The bot checks its inventory for a carved pumpkin. If it finds one, it checks whether it is already wearing something on its head — if so, it unequips it first. It then equips the carved pumpkin as a helmet and looks straight ahead.
+
+**Current limitations:**
+- Requires a carved pumpkin to already be in the bot's inventory — run find pumpkin and break the pumpkin first if needed
+- Whatever was previously worn on the head is simply unequipped into inventory, not discarded
+---
+
 ### General Notes
 
 - Most commands are still executed **sequentially**.
