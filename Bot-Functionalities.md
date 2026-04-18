@@ -152,6 +152,17 @@ The bot searches for nearby dirt blocks that are reachable and exposed (either h
 
 ---
 
+#### `inventory`
+
+The bot scans its entire inventory and lists all items it is currently carrying in chat. Each item is displayed with its internal name and quantity.
+
+**Current limitations:**
+- Displays items as multiple chat messages (can be spammy if inventory is large).
+- Does not group similar items into a single formatted line.
+- Does not show equipment slots (helmet, chestplate, etc.), only inventory contents.
+
+---
+
 ### General Notes
 
 - Most commands are still executed **sequentially**.
