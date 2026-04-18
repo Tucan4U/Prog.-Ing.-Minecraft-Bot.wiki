@@ -29,13 +29,21 @@ If the target animal moves out of range or disappears during the hunt, the bot a
 The hunt functionality is implemented using a Behavior Tree (BT) structure, where the root is a [Selector] node that evaluates its children in priority order: first attempting to loot dropped food items [LootNode], then executing the hunt sequence if looting fails, and finally falling back to idle behavior [IdleNode] if both fail. The hunt sequence itself is a [Sequence] node that ensures steps are performed in order: finding a nearby animal [FindAnimalNode], moving to it [MoveToAnimalNode], and attacking [AttackNode]. This allows the bot to continuously hunt while prioritizing opportunistic looting.
 
 (BT):
+
 Selector
+
 ├── LootNode                    (high priority)
+
 ├── Sequence (Hunt Sequence)           |
+
 │   ├── FindAnimalNode                 | 
+
 │   ├── MoveToAnimalNode               |
+
 │   └── AttackNode                     |
+
 └── IdleNode                     (low priority)
+
  
 Current limitations:
 
