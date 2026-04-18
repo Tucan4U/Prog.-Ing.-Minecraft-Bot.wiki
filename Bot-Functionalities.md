@@ -141,6 +141,17 @@ The bot checks its inventory for a carved pumpkin. If it finds one, it checks wh
 - Whatever was previously worn on the head is simply unequipped into inventory, not discarded
 ---
 
+#### `gather blocks`
+
+The bot searches for nearby dirt blocks that are reachable and exposed (either having air on at least one side or being on the surface under a grass block). It then navigates to each block using pathfinding, mines it, and collects the dropped items. This process repeats until the bot has gathered the target amount of dirt blocks (default: 64) or until the task is manually stopped.
+
+**Current limitations:**
+- Only works with dirt blocks (cannot gather other materials yet).
+- May ignore buried or fully enclosed dirt blocks.
+- Requires valid pathfinding access to the block (cannot dig through obstacles automatically).
+
+---
+
 ### General Notes
 
 - Most commands are still executed **sequentially**.
