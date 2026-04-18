@@ -22,6 +22,30 @@ This command **requires cheats to be enabled** on the server (or operator permis
 
 ---
 
+#### `start hunting`
+The bot automatically searches the area for nearby animals (pigs, cows, sheep, and chickens). It identifies the closest valid animal and equips the best available weapon from its inventory if one is present. The bot then navigates to within 3 blocks of the target animal using pathfinding and attacks it continuously until the animal is defeated.
+If the target animal moves out of range or disappears during the hunt, the bot abandons the current target and searches for a new one.
+
+The hunt functionality is implemented using a Behavior Tree (BT) structure, where the root is a [Selector] node that evaluates its children in priority order: first attempting to loot dropped food items [LootNode], then executing the hunt sequence if looting fails, and finally falling back to idle behavior [IdleNode] if both fail. The hunt sequence itself is a [Sequence] node that ensures steps are performed in order: finding a nearby animal [FindAnimalNode], moving to it [MoveToAnimalNode], and attacking [AttackNode]. This allows the bot to continuously hunt while prioritizing opportunistic looting.
+
+(BT):
+Selector
+├── LootNode                    (high priority)
+├── Sequence (Hunt Sequence)           |
+│   ├── FindAnimalNode                 | 
+│   ├── MoveToAnimalNode               |
+│   └── AttackNode                     |
+└── IdleNode                     (low priority)
+ 
+Current limitations:
+
+Only targets specific passive animals (pigs, cows, sheep, chickens)
+Hunting is limited to animals within the bot's render distance; no expanding search radius
+Can sometimes get stuck due to pathfinding issues, especially in complex terrain or after taking damage
+Requires manual activation via chat command ("start hunting") and continues indefinitely until stopped ("stop")
+
+---
+
 #### `enter nether`
 
 The bot checks if it has the required equipment (golden helmet, iron armor, sword, and pickaxe). If something is missing, it tells the player what is needed and stops.  
