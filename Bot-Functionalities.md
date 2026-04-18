@@ -106,6 +106,21 @@ The bot crafts a wooden pickaxe using the crafting table. It automatically:
 
 ---
 
+#### `find pumpkin`
+The bot first checks if it already has a carved pumpkin in its inventory. If it does, it stops and informs the player.
+If not, it searches for either a carved pumpkin block or a regular pumpkin block. It prioritises carved pumpkins. Once found, it navigates to the target and announces its arrival.
+
+
+**Current limitations:**
+- Only searches within 128 blocks — pumpkins further away will not be detected
+- The bot only navigates to the pumpkin — shearing or breaking must be triggered separately
+
+---
+
+#### `shear the pumpkin`
+The bot searches for a regular (unsheard) pumpkin. It then checks if it has shears in its inventory, equips them, looks at the pumpkin and uses them on it — converting it into a carved pumpkin block in place.
+
+---
 
 ### General Notes
 
