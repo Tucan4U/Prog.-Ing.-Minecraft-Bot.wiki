@@ -120,6 +120,9 @@ If not, it searches for either a carved pumpkin block or a regular pumpkin block
 #### `shear the pumpkin`
 The bot searches for a regular (unsheard) pumpkin. It then checks if it has shears in its inventory, equips them, looks at the pumpkin and uses them on it — converting it into a carved pumpkin block in place.
 
+**Current limitations:**
+- Requires shears to be in the bot's inventory beforehand
+- The bot must already be close enough — if the pumpkin is far, it may fail to interact with it correctly
 ---
 
 ### General Notes
