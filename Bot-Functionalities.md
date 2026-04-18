@@ -30,13 +30,13 @@ The hunt functionality is implemented using a Behavior Tree (BT) structure, wher
 
 (BT):
 
-Selector( <br> )
-├── LootNode                    (high priority)( <br> )
-├── Sequence (Hunt Sequence)           |
-│   ├── FindAnimalNode                 | 
-│   ├── MoveToAnimalNode               |
-│   └── AttackNode                     |
-└── IdleNode                     (low priority)
+Selector <br> 
+├── LootNode                    (high priority) <br> 
+├── Sequence (Hunt Sequence)           |        <br> 
+│   ├── FindAnimalNode                 |        <br> 
+│   ├── MoveToAnimalNode               |        <br> 
+│   └── AttackNode                     |        <br> 
+└── IdleNode                     (low priority) <br> 
  
 Current limitations:
 
