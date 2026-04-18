@@ -37,7 +37,6 @@ Selector
 │   ├── MoveToAnimalNode               |
 │   └── AttackNode                     |
 └── IdleNode                     (low priority)
-
  
 Current limitations:
 
