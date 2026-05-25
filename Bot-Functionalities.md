@@ -2,7 +2,7 @@
 
 This page provides **detailed descriptions** of the bot’s commands, including their behavior, logic, and current limitations.
 
-For a quick overview of all commands, please refer to the [README.md](../README.md#available-commands).
+For a quick overview of all commands, please refer to the [README.md](../#available-commands).
 
 ---
 
