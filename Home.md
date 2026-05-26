@@ -14,6 +14,7 @@ This project aims to develop a **self-sufficient Minecraft bot** capable of assi
 - [Bot Functionalities](Bot-Functionalities)
 - [Work Breakdown Structure (WBS) and PERT Diagrams](WBS-and-PERT-Diagrams)
 - [Development Workflow](Development-Workflow)
+- [Code Profiling Report](Code-Profiling)
 
 ---
 
