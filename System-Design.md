@@ -113,7 +113,7 @@ The state stores:
 - `blazeHuntingRequested`
 - `targetBlazeRods`
 
-###Runtime Information
+### Runtime Information
 - `isEating`
 - sensor data
 - cached entities
@@ -156,6 +156,7 @@ Instead, they modify mission state, which influences utility scores and Behavior
 
 This keeps command handling separate from autonomous behavior execution.
 
+For more info on available commands check Page [Bot functionalities](../Bot-Functionalities)
 ---
 
 ## Utility and Helper Systems
