@@ -202,6 +202,8 @@ Used to skip early-game preparation during testing.
 
 ---
 
+# The End
+
 ## `Destroying end crystals`
 
 Bot searches for end crystals when it enters the End dimension.
