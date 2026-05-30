@@ -202,7 +202,7 @@ Used to skip early-game preparation during testing.
 
 ---
 
-# The End
+# The End dimension
 
 ## `Destroying end crystals`
 
