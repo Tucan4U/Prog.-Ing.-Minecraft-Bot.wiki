@@ -47,6 +47,7 @@ Typical behaviors include:
 - Exploration
 - Crafting
 - Survival management
+- Smelting and Cooking system
 
 ---
 
