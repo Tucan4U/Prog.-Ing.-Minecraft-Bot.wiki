@@ -9,7 +9,7 @@ Without a clear structure, this logic would quickly become a large and difficult
 The main patterns used in the project are:
 
 - Behavior Tree
-- Utility AI / Utility Selector
+- Utility Selector
 - Blackboard Pattern
 
 ## Behavior Tree
@@ -71,7 +71,7 @@ A Minecraft bot works in a constantly changing environment. Mobs can appear, ite
 The selected patterns are suitable because:
 
 - Behavior Tree keeps actions modular and reusable.
-- Utility AI allows dynamic priority selection.
+- Utility Selector allows dynamic priority selection.
 - Blackboard Pattern allows nodes to share information without being tightly coupled.
 
 ## Relation to Course Patterns
