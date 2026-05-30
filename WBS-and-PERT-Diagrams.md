@@ -18,6 +18,7 @@ The project is divided into three major phases/modules, corresponding to the mai
 - Locate and enter the Nether
 - Find a Nether Fortress
 - Defeat Blazes and collect Blaze Rods
+- Collect Gold Nuggets and craft Gold Ingots
 - Trade with Piglins to obtain Ender Pearls
 - Craft Eyes of Ender
 
