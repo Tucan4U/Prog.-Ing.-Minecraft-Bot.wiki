@@ -15,7 +15,7 @@ This project aims to develop a **self-sufficient Minecraft bot** capable of assi
 - [Installation and Usage](Installation-and-Usage)
 - [System Design](System-Design)
 - [Work Breakdown Structure (WBS) and PERT Diagrams](WBS-and-PERT-Diagrams)
-- [Software Architectural Patterns]
+- [Software Architectural Patterns](https://hajduk.hr/)
 
 ---
 
