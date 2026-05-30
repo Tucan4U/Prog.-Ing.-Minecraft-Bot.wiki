@@ -23,7 +23,7 @@ cd Prog.-Ing.-Minecraft-Bot
 npm install
 ```
 
-3. **Configure the bot** (in `main.js`):
+3. **Configure the bot** (in `index.js`):
 
 ```js
 const bot = mineflayer.createBot({
@@ -40,7 +40,7 @@ const bot = mineflayer.createBot({
 5. **Start the bot**
 
 ```bash
-node main.js
+node index.js
 ```
 
 Bot should connect to the server and appear in the game.
@@ -49,20 +49,24 @@ Bot should connect to the server and appear in the game.
 
 ### Usage
 
-* The bot currently executes **specific tasks on command**
-* Each function (gathering, crafting, exploring) must be triggered manually with chat command
-* For detailed functions check the page [Bot Functionalities](Bot-Functionalities)
+* The bot currently executes **specific tasks on command** or **partial autonomous runs**
+* Some specific tasks/functions can be triggered by command
+* Other tasks can be only executed as part of a bigger decision-making system -> Profile
+* For those you need to:
+   * change profile based on the desired group of tasks
+   * start bot's BT with the command `start`
+* For detailed functions check the page [Bot Functionalities](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/wiki/Bot-Functionalities)
 
-Example of current command:
+Example of current commands:
 
 ```
-"break logs"
+"stop"
 ```
 ```
 "enter nether"
 ```
 ```
-"come here"
+"tp"
 ```
 
 
@@ -70,11 +74,7 @@ Example of current command:
 
 ### Planned Behavior
 
-In future versions, the bot will use a **Behavior Tree (BT)** to:
-
-* Make decisions autonomously
-* Prioritize survival (eating, escaping danger)
-* Assist the player intelligently
+In future versions, the bot will be able to execute **all** tasks individually via commands and as a part of the autonomous run.
 
 Example of possible final command:
 
