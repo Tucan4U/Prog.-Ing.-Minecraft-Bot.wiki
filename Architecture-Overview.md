@@ -51,7 +51,9 @@ The bot should:
 
 Example commands:
 > "Complete the game" --> For an autonomous game run 
+
 > "Mine 64 diamonds" --> For a specific helper task
+
 > "Find nether Fortress" --> For a specific helper task
 
 The bot will:
