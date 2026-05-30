@@ -79,7 +79,3 @@ The selected patterns are suitable because:
 From the architectural patterns discussed in the course, our project is most similar to layered architecture. The project is divided into clear responsibility-based layers: sensors collect world information, state stores shared data, score functions decide priorities, profiles combine behaviors, and nodes execute concrete actions.
 
 The Utility Selector also has a small similarity to the master-slave idea, because one central selector chooses which behavior node should execute. However, the project is not a strict master-slave architecture because the nodes are not separate processes or parallel workers; they are modular behavior components executed inside the same bot loop.
-
-## Conclusion
-
-The most important pattern in the project is the Behavior Tree, extended with Utility Selector logic. This architecture allows complex bot behavior to be built from smaller and easier-to-understand parts. It is especially useful for a Minecraft bot because the bot must constantly adapt to the environment and the current mission phase.
