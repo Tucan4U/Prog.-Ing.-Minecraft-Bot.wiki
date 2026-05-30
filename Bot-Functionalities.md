@@ -1,198 +1,691 @@
-## Bot's Functionalities
+# Bot Functionalities
 
-This page provides **detailed descriptions** of the bot’s commands, including their behavior, logic, and current limitations.
-
-For a quick overview of all commands, please refer to the [README.md](../#available-commands).
+This page provides a detailed overview of the bot's currently implemented functionality, including command behavior, integration with the Behavior Tree system, and known limitations.
 
 ---
 
-### Currently Available Commands
+# Core Control Commands
 
-#### `stop`
-Immediately stops the bot’s current action or movement. Works with both the old FSM and the new Behaviour Tree system.
+## `start`
 
----
+Starts the autonomous Behavior Tree execution loop.
 
-#### `come here`
+Once enabled, the bot continuously:
 
-The bot instantly teleports to the player who sent the command by executing `/tp @s <username>`.
+1. Updates sensor information
+2. Evaluates utility scores
+3. Selects the highest-priority behavior
+4. Executes the corresponding Behavior Tree sequence
 
-**Important:**  
-This command **requires cheats to be enabled** on the server (or operator permissions for the bot).
-
----
-
-#### `start hunting`
-The bot automatically searches the area for nearby animals (pigs, cows, sheep, and chickens). It identifies the closest valid animal and equips the best available weapon from its inventory if one is present. The bot then navigates to within 3 blocks of the target animal using pathfinding and attacks it continuously until the animal is defeated.
-If the target animal moves out of range or disappears during the hunt, the bot abandons the current target and searches for a new one.
-
-The hunt functionality is implemented using a Behavior Tree (BT) structure, where the root is a [Selector] node that evaluates its children in priority order: first attempting to loot dropped food items [LootNode], then executing the hunt sequence if looting fails, and finally falling back to idle behavior [IdleNode] if both fail. The hunt sequence itself is a [Sequence] node that ensures steps are performed in order: finding a nearby animal [FindAnimalNode], moving to it [MoveToAnimalNode], and attacking [AttackNode]. This allows the bot to continuously hunt while prioritizing opportunistic looting.
-
-(BT):
-
-Selector <br> 
-├── LootNode <br> 
-├── Sequence (Hunt Sequence) <br> 
-│   ├── FindAnimalNode <br> 
-│   ├── MoveToAnimalNode <br> 
-│   └── AttackNode <br> 
-└── IdleNode <br> 
- 
-Current limitations:
-
-Only targets specific passive animals (pigs, cows, sheep, chickens)
-Hunting is limited to animals within the bot's render distance; no expanding search radius
-Can sometimes get stuck due to pathfinding issues, especially in complex terrain or after taking damage
-Requires manual activation via chat command ("start hunting") and continues indefinitely until stopped ("stop")
+The active profile determines which behaviors are available.
 
 ---
 
-#### `enter nether`
+## `stop`
 
-The bot checks if it has the required equipment (golden helmet, iron armor, sword, and pickaxe). If something is missing, it tells the player what is needed and stops.  
+Immediately stops all autonomous behavior.
 
-If it has everything, it equips the armor and searches for a Nether portal (starting with 128 blocks radius and doubling up to 512). Once it finds a portal, it walks to it and enters the Nether.
+The command:
 
-**Current limitations:**
-- Expects that a Nether portal has already been built.
-- Portal search can take a long time in large areas.
-- Limited handling if the portal is obstructed or broken.
+- Stops pathfinding
+- Clears active goals
+- Resets mission state
+- Clears active targets
+- Disables current Behavior Tree execution
 
----
-
-
-#### `find fortress`
-
-The bot uses the `/locate structure minecraft:fortress` command to find the nearest Nether Fortress.  
-
-After receiving the coordinates from the server, it travels there using incremental steps of 400 blocks to avoid pathfinding issues over long distances.
-
-**Current limitations:**
-- Only works when the bot is already in the Nether.
-- Can fail if the `/locate` command doesn't return a result within 10 seconds.
-- Long-distance travel may still get stuck due to terrain or lava.
+Useful for interrupting combat, navigation, or progression tasks.
 
 ---
 
-#### `get gold nether`
+## `profile overworld`
 
-The bot mines Nether Gold Ore in the Nether dimension collecting every dropped nugget and if it has 9 nuggets it automatically crafts **Golden Ingots** by placing down a crafting table and picking it back up. If it is successful in crafting ingots, it tells us how many ingots it has.
+Switches the active Behavior Tree profile to **Overworld**.
 
-It continues this process until it has crafted the target amount of gold ingots.
+Typical behaviors include:
 
-
-
-**Current limitations:**
-- Can sometimes mine into lava.
-- May stop moving or get stuck after taking damage.
-- Crafting table placement can fail in tight or uneven terrain.
-- Depends on `collectBlock`, which can be unreliable after knockback.
+- Resource gathering
+- Exploration
+- Crafting
+- Survival management
 
 ---
 
+## `profile hostile`
 
-#### `barter`
+Switches the active profile to **Hostile Combat**.
 
-The bot finds adult piglins nearby, approaches them, and drops one gold ingot at a time to barter.  
+Prioritizes:
 
-It repeats this process until it has collected at least 12 Ender Pearls or runs out of gold ingots.
-
-**Current limitations:**
-- Baby piglins are sometimes not filtered out correctly.
-- The bot may have trouble following piglins in difficult Nether terrain.
-- Dropping gold can cause piglins to move away.
-- Bartering logic is still experimental and can fail if the piglin is attacked or disappears.
+- Hostile mob detection
+- Combat engagement
+- Threat elimination
 
 ---
 
-#### `break logs`
-The bot automatically searches the area for oak logs. It equips the best available axe if any is found in the inventory. It then breaks the logs and collects the dropped items.  
+## `profile nether`
 
-The bot continues this process until it has gathered **at least 10 logs**. Once the goal is reached, it announces “I have enough logs!” in chat.  
+Switches the active profile to **Nether**.
 
-If no logs are found nearby, the bot gradually increases its search radius (starting from 64 blocks, doubling each time). If it still cannot find any logs within **512 blocks**, it gives up and informs the player.
+Prioritizes Nether-specific progression behaviors such as:
 
-**Current limitations:**
-- Works best with oak logs
-- Can sometimes get stuck due to pathfinding issues after taking damage
-- Search can be slow in sparsely wooded areas
-
----
-
-#### `craft wooden pickaxe`
-The bot crafts a wooden pickaxe using the crafting table. It automatically:
-- Places the crafting table 
-- Crafts the pickaxe
-- Picks the crafting table back up into the inventory
-
-**Current limitations:**
-- Requires sufficient planks and sticks in the inventory
-- Placement logic can fail in tight spaces
+- Entering the Nether
+- Fortress discovery
+- Blaze farming
+- Rod collection
 
 ---
 
-#### `find pumpkin`
-The bot first checks if it already has a carved pumpkin in its inventory. If it does, it stops and informs the player.
-If not, it searches for either a carved pumpkin block or a regular pumpkin block. It prioritises carved pumpkins. Once found, it navigates to the target and announces its arrival.
+# Utility AI Mission Commands
 
+Unlike older implementations, these commands do not directly execute gameplay logic.
 
-**Current limitations:**
-- Only searches within 128 blocks — pumpkins further away will not be detected
-- The bot only navigates to the pumpkin — shearing or breaking must be triggered separately
+Instead, they update mission state inside the shared blackboard, which affects utility scores. The Utility Selector then determines when the behavior should execute.
 
 ---
 
-#### `shear the pumpkin`
-The bot searches for a regular (unsheard) pumpkin. It then checks if it has shears in its inventory, equips them, looks at the pumpkin and uses them on it — converting it into a carved pumpkin block in place.
+## `nether`
 
-**Current limitations:**
-- Requires shears to be in the bot's inventory beforehand
-- The bot must already be close enough — if the pumpkin is far, it may fail to interact with it correctly
----
+Starts the complete Nether progression workflow.
 
-#### `break the pumpkin`
-The bot searches for a carved pumpkin block, navigates to it, and digs it — causing it to drop as an item which the bot then picks up automatically by walking over it.
+The bot will autonomously attempt to:
 
-**Current limitations:**
-- If the dropped item lands too far away, the bot may fail to pick it up automatically
-- Depends on chunk loading — carved pumpkins in unloaded chunks will not be detected
----
+1. Enter the Nether
+2. Locate a Nether Fortress
+3. Locate a Blaze Spawner
+4. Hunt Blazes
+5. Collect Blaze Rods
 
-#### `put the pumpkin on`
-The bot checks its inventory for a carved pumpkin. If it finds one, it checks whether it is already wearing something on its head — if so, it unequips it first. It then equips the carved pumpkin as a helmet and looks straight ahead.
-
-**Current limitations:**
-- Requires a carved pumpkin to already be in the bot's inventory — run find pumpkin and break the pumpkin first if needed
-- Whatever was previously worn on the head is simply unequipped into inventory, not discarded
----
-
-#### `gather blocks`
-
-The bot searches for nearby dirt blocks that are reachable and exposed (either having air on at least one side or being on the surface under a grass block). It then navigates to each block using pathfinding, mines it, and collects the dropped items. This process repeats until the bot has gathered the target amount of dirt blocks (default: 64) or until the task is manually stopped.
-
-**Current limitations:**
-- Only works with dirt blocks (cannot gather other materials yet).
-- May ignore buried or fully enclosed dirt blocks.
-- Requires valid pathfinding access to the block (cannot dig through obstacles automatically).
+The exact behavior depends on current mission progress and utility scores.
 
 ---
 
-#### `inventory`
+## `enter nether`
 
-The bot scans its entire inventory and lists all items it is currently carrying in chat. Each item is displayed with its internal name and quantity.
+Requests Nether entry.
 
-**Current limitations:**
-- Displays items as multiple chat messages (can be spammy if inventory is large).
-- Does not group similar items into a single formatted line.
-- Does not show equipment slots (helmet, chestplate, etc.), only inventory contents.
+The bot:
+
+1. Verifies required equipment
+2. Equips armor
+3. Searches for a Nether portal
+4. Navigates to the portal
+5. Enters the Nether
+
+### Current Limitations
+
+- Assumes a portal already exists.
+- Portal search can be slow in large areas.
+- Limited recovery if the portal becomes inaccessible.
 
 ---
 
-### General Notes
+## `find fortress`
 
-- Most commands are still executed **sequentially**.
-- The bot has limited error recovery and survival intelligence at this stage.
-- Full autonomous behaviour using **Behaviour Tree** is planned for future versions.
+Requests Nether Fortress discovery.
+
+The bot:
+
+1. Verifies it is currently in the Nether.
+2. Uses structure-location logic to determine fortress coordinates.
+3. Travels toward the fortress using pathfinding.
+
+### Current Limitations
+
+- Requires Nether access.
+- Long-distance travel can still encounter pathfinding issues.
+- Lava terrain may occasionally interfere with movement.
 
 ---
 
+## `find blaze spawner`
+
+Requests Blaze Spawner discovery inside a fortress.
+
+The bot:
+
+1. Searches fortress interior sections.
+2. Attempts to locate a Blaze Spawner.
+3. Stores the spawner location in shared state.
+4. Navigates toward the discovered spawner.
+
+### Current Limitations
+
+- Depends on fortress accessibility.
+- May struggle with extremely complex fortress layouts.
+
+---
+
+## `collect rods <amount>`
+
+Requests Blaze Rod collection.
+
+Example:
+
+```text
+collect rods 5
+```
+
+The bot:
+
+1. Moves to the Blaze Spawner area.
+2. Detects nearby Blazes.
+3. Selects combat targets.
+4. Engages Blazes using combat behaviors.
+5. Collects dropped Blaze Rods.
+6. Stops once the requested amount has been collected.
+
+### Current Limitations
+
+- Blaze detection depends on sensor updates.
+- Dangerous terrain can occasionally interrupt combat.
+- Lava remains one of the primary environmental threats.
+- Combat effectiveness depends on equipment quality.
+
+---
+
+# Nether Utilities
+
+## `prep`
+
+Development/testing command.
+
+Provides the bot with preconfigured Nether equipment.
+
+Typically includes:
+
+- Armor
+- Weapons
+- Tools
+- Food
+
+Used to skip early-game preparation during testing.
+
+---
+
+# Information Commands
+
+## `inventory`
+
+Displays the bot's current inventory contents.
+
+Useful for:
+
+- Debugging
+- Resource verification
+- Equipment inspection
+
+### Current Limitations
+
+- Displays raw inventory contents.
+- Equipment slots are not displayed separately.
+
+---
+
+## `entities`
+
+Displays information about nearby detected entities.
+
+Useful for debugging:
+
+- Mob detection
+- Sensor updates
+- Target acquisition logic
+
+Outputs:
+
+- Matching entities
+- Nearest entity
+- Entity type information
+
+---
+
+# Movement Commands
+
+## `tp`
+
+Teleports the bot to the player who issued the command.
+
+Internally executes:
+
+```text
+/tp @s <player>
+```
+
+### Requirements
+
+- Cheats enabled
+- Operator permissions
+
+### Intended Usage
+
+Development and testing only.
+
+---
+
+# Autonomous Systems
+
+The following systems run continuously while the Behavior Tree is active.
+
+---
+
+## Auto-Eat System
+
+The bot continuously monitors:
+
+- Hunger
+- Health
+
+When food is required:
+
+1. Pathfinding is interrupted.
+2. Appropriate food is selected.
+3. The bot eats automatically.
+4. Previous behavior can resume afterward.
+
+Unsafe foods are excluded.
+
+Examples:
+
+- Rotten Flesh
+- Spider Eye
+- Pufferfish
+
+---
+
+## Combat System
+
+The combat system integrates:
+
+- Mineflayer-PvP
+- Utility AI scoring
+- Behavior Tree actions
+
+Capabilities include:
+
+- Target selection
+- Melee combat
+- Threat prioritization
+- Weapon management
+
+Current combat logic is heavily used during Blaze farming.
+
+---
+
+## Sensor System
+
+Sensors continuously update the shared blackboard.
+
+Tracked information includes:
+
+- Nearby entities
+- Nearby items
+- Potential targets
+- World state
+
+This avoids expensive world scans every Behavior Tree tick.
+
+---
+
+# Current Architecture
+
+The bot no longer relies on large sequential command chains.
+
+Instead:
+
+```text
+Player Command
+       ↓
+ Mission State
+       ↓
+ Utility Scores
+       ↓
+ Utility Selector
+       ↓
+ Behavior Tree
+       ↓
+ Action Execution
+```
+
+This architecture allows the bot to react dynamically to:
+
+- Combat situations
+- Resource needs
+- Mission progress
+- Environmental changes
+
+without requiring hardcoded execution paths.
+
+---
+
+# Future Functionality
+
+Planned additions include:
+
+- End dimension profile
+- Stronghold discovery
+- Ender Dragon encounter logic
+- Advanced combat behaviors
+- Improved lava avoidance
+- Smarter path safety analysis
+- Resource economy management
+- Long-term progression planning# Bot Functionalities
+
+This page provides a detailed overview of the bot's currently implemented functionality, including command behavior, integration with the Behavior Tree system, and known limitations.
+
+---
+
+# Core Control Commands
+
+## `start`
+
+Starts the autonomous Behavior Tree execution loop.
+
+Once enabled, the bot continuously:
+
+1. Updates sensor information
+2. Evaluates utility scores
+3. Selects the highest-priority behavior
+4. Executes the corresponding Behavior Tree sequence
+
+The active profile determines which behaviors are available.
+
+---
+
+## `stop`
+
+Immediately stops all autonomous behavior.
+
+The command:
+
+- Stops pathfinding
+- Clears active goals
+- Resets mission state
+- Clears active targets
+- Disables current Behavior Tree execution
+
+Useful for interrupting combat, navigation, or progression tasks.
+
+---
+
+## `profile overworld`
+
+Switches the active Behavior Tree profile to **Overworld**.
+
+Typical behaviors include:
+
+- Resource gathering
+- Exploration
+- Crafting
+- Survival management
+
+---
+
+## `profile hostile`
+
+Switches the active profile to **Hostile Combat**.
+
+Prioritizes:
+
+- Hostile mob detection
+- Combat engagement
+- Threat elimination
+
+---
+
+## `profile nether`
+
+Switches the active profile to **Nether**.
+
+Prioritizes Nether-specific progression behaviors such as:
+
+- Entering the Nether
+- Fortress discovery
+- Blaze farming
+- Rod collection
+
+---
+
+# Utility AI Mission Commands
+
+Unlike older implementations, these commands do not directly execute gameplay logic.
+
+Instead, they update mission state inside the shared blackboard, which affects utility scores. The Utility Selector then determines when the behavior should execute.
+
+---
+
+## `nether`
+
+Starts the complete Nether progression workflow.
+
+The bot will autonomously attempt to:
+
+1. Enter the Nether
+2. Locate a Nether Fortress
+3. Locate a Blaze Spawner
+4. Hunt Blazes
+5. Collect Blaze Rods
+
+The exact behavior depends on current mission progress and utility scores.
+
+---
+
+## `enter nether`
+
+Requests Nether entry.
+
+The bot:
+
+1. Verifies required equipment
+2. Equips armor
+3. Searches for a Nether portal
+4. Navigates to the portal
+5. Enters the Nether
+
+### Current Limitations
+
+- Assumes a portal already exists.
+- Portal search can be slow in large areas.
+- Limited recovery if the portal becomes inaccessible.
+
+---
+
+## `find fortress`
+
+Requests Nether Fortress discovery.
+
+The bot:
+
+1. Verifies it is currently in the Nether.
+2. Uses structure-location logic to determine fortress coordinates.
+3. Travels toward the fortress using pathfinding.
+
+### Current Limitations
+
+- Requires Nether access.
+- Long-distance travel can still encounter pathfinding issues.
+- Lava terrain may occasionally interfere with movement.
+
+---
+
+## `find blaze spawner`
+
+Requests Blaze Spawner discovery inside a fortress.
+
+The bot:
+
+1. Searches fortress interior sections.
+2. Attempts to locate a Blaze Spawner.
+3. Stores the spawner location in shared state.
+4. Navigates toward the discovered spawner.
+
+### Current Limitations
+
+- Depends on fortress accessibility.
+- May struggle with extremely complex fortress layouts.
+
+---
+
+## `collect rods <amount>`
+
+Requests Blaze Rod collection.
+
+Example:
+
+```text
+collect rods 5
+```
+
+The bot:
+
+1. Moves to the Blaze Spawner area.
+2. Detects nearby Blazes.
+3. Selects combat targets.
+4. Engages Blazes using combat behaviors.
+5. Collects dropped Blaze Rods.
+6. Stops once the requested amount has been collected.
+
+### Current Limitations
+
+- Blaze detection depends on sensor updates.
+- Dangerous terrain can occasionally interrupt combat.
+- Lava remains one of the primary environmental threats.
+- Combat effectiveness depends on equipment quality.
+
+---
+
+# Nether Utilities
+
+## `prep`
+
+Development/testing command.
+
+Provides the bot with preconfigured Nether equipment.
+
+Typically includes:
+
+- Armor
+- Weapons
+- Tools
+- Food
+
+Used to skip early-game preparation during testing.
+
+---
+
+# Information Commands
+
+## `inventory`
+
+Displays the bot's current inventory contents.
+
+Useful for:
+
+- Debugging
+- Resource verification
+- Equipment inspection
+
+### Current Limitations
+
+- Displays raw inventory contents.
+- Equipment slots are not displayed separately.
+
+---
+
+## `entities`
+
+Displays information about nearby detected entities.
+
+Useful for debugging:
+
+- Mob detection
+- Sensor updates
+- Target acquisition logic
+
+Outputs:
+
+- Matching entities
+- Nearest entity
+- Entity type information
+
+---
+
+# Movement Commands
+
+## `tp`
+
+Teleports the bot to the player who issued the command.
+
+Internally executes:
+
+```text
+/tp @s <player>
+```
+
+### Requirements
+
+- Cheats enabled
+- Operator permissions
+
+### Intended Usage
+
+Development and testing only.
+
+---
+
+# Autonomous Systems
+
+The following systems run continuously while the Behavior Tree is active.
+
+---
+
+## Auto-Eat System
+
+The bot continuously monitors:
+
+- Hunger
+- Health
+
+When food is required:
+
+1. Pathfinding is interrupted.
+2. Appropriate food is selected.
+3. The bot eats automatically.
+4. Previous behavior can resume afterward.
+
+Unsafe foods are excluded.
+
+Examples:
+
+- Rotten Flesh
+- Spider Eye
+- Pufferfish
+
+---
+
+## Combat System
+
+The combat system integrates:
+
+- Mineflayer-PvP
+- Utility AI scoring
+- Behavior Tree actions
+
+Capabilities include:
+
+- Target selection
+- Melee combat
+- Threat prioritization
+- Weapon management
+
+Current combat logic is heavily used during Blaze farming.
+
+---
+
+# Future Functionality
+
+Planned additions include:
+- Ender Dragon encounter logic
+- Advanced combat behaviors
+- Smarter path safety analysis
+- Resource economy management
+- Long-term progression planning
