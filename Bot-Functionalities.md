@@ -78,6 +78,27 @@ Prioritizes Nether-specific progression behaviors such as:
 - Blaze farming
 - Rod collection
 
+## `profile end`
+
+Switches the active profile to **End Progression**.
+
+Prioritizes End-game preparation and progression behaviors such as:
+
+- Collecting Feathers for arrows
+- Collecting String from spiders
+- Gathering scaffolding and bridging blocks
+- Acquiring and equipping a Pumpkin Helmet
+- Equipping armor, weapons, and tools
+- Locating a Stronghold using Eyes of Ender
+- Finding the End Portal
+- Activating the End Portal
+- Entering The End
+- Destroying End Crystals
+- Defending against hostile mobs
+
+The profile automatically transitions between End preparation, Stronghold exploration, portal activation, and End fight behaviors based on mission progress and utility scores.
+
+
 ---
 
 # Utility AI Mission Commands
@@ -280,6 +301,18 @@ Internally executes:
 Development and testing only.
 
 ---
+
+# Other commands
+
+## `clear`
+
+Clears all items from the bot's inventory.
+Requires permission to use Minecraft's `/clear` command.
+
+```text
+clear
+```
+
 
 # Autonomous Systems
 
