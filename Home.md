@@ -22,6 +22,7 @@ This project aims to develop a **self-sufficient Minecraft bot** capable of assi
 
 The final objective is to build a bot that can:
 - Assist the player
+- Complete specific tasks
 - Survive independently
 - Progress through all game stages
 - Defeat the Ender Dragon autonomously
