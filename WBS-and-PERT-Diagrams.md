@@ -48,7 +48,7 @@ We have created **three separate PERT diagrams**, one for each major module:
 ---
 ## Where to find the diagrams
 
-All PERT diagrams and WBS documents are located in the [`docs/`](../Docs/) folder:
+All PERT diagrams and WBS documents are located in the [`docs/`](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/tree/master/Docs) folder:
 
 - **[Work Breakdown Structure (WBS)](../Docs/Final-WBS-1.0.png)**
 - **[Overworld PERT](../Docs/PERT-Overworld.png)**
