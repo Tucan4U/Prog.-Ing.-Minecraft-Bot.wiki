@@ -156,7 +156,8 @@ Instead, they modify mission state, which influences utility scores and Behavior
 
 This keeps command handling separate from autonomous behavior execution.
 
-For more info on available commands check Page [Bot functionalities](../Bot-Functionalities)
+For more info on available commands check Page [Bot functionalities](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/wiki/Bot-Functionalities)
+
 ---
 
 ## Utility and Helper Systems
