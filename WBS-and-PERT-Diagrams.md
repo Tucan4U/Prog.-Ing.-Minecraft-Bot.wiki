@@ -53,7 +53,7 @@ All PERT diagrams and WBS documents are located in the [`docs/`](https://github.
 - **[Work Breakdown Structure (WBS)](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/Final-WBS-1.0.png)**
 - **[Overworld PERT](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-Overworld.png)**
 - **[Nether PERT](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-Nether.png)**
-- **[End PERT](../Docs/[PERT-End.md](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-END.png))**
+- **[End PERT](../Docs/[PERT-End.md](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-End.png))**
 
 ---
 
@@ -68,9 +68,7 @@ Together they provide both the hierarchy and the flow of the project.
 
 ## Current Implementation Note
 
-The PERT diagrams currently reflect the **sequential, task-based approach** we are using in the early stages of development:
-- Tasks are executed one after another
-- There is no dynamic decision-making yet
-- This represents the "big picture" plan for completing the game
+The PERT diagrams reflect the sequential approach to resolving the tasks **OF THE PROJECT**! They do not reflect the bot's in-game task execution:
+- For the `autonomous bot run` the bot has an order to which he resolves tasks but they are all part of a dynamic decision-making system
 
-In future versions, the Behaviour Tree system will introduce dynamic prioritization and autonomous decision-making, moving beyond this fixed sequential structure.
+In the current version, the Behaviour Tree system introduces dynamic prioritization and autonomous decision-making, moving beyond the previous fixed sequential structure.
