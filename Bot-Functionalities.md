@@ -70,6 +70,10 @@ Prioritizes Nether-specific progression behaviors such as:
 
 - Entering the Nether
 - Fortress discovery
+- Collecting Nether Gold
+- Crafting Gold Ingots
+- Piglin Bartering
+- Acquiring Ender Pearls
 - Blaze farming
 - Rod collection
 
@@ -90,10 +94,14 @@ Starts the complete Nether progression workflow.
 The bot will autonomously attempt to:
 
 1. Enter the Nether
-2. Locate a Nether Fortress
-3. Locate a Blaze Spawner
-4. Hunt Blazes
-5. Collect Blaze Rods
+2. Collect Nether Gold Ore
+3. Craft Gold Ingots
+4. Locate a Piglin
+5. Barter for Ender Pearls
+6. Locate a Nether Fortress
+7. Locate a Blaze Spawner
+8. Hunt Blazes
+9. Collect Blaze Rods until the configured target amount is reached
 
 The exact behavior depends on current mission progress and utility scores.
 
