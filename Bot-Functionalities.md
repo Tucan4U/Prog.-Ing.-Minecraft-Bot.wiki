@@ -202,6 +202,14 @@ Used to skip early-game preparation during testing.
 
 ---
 
+## `Destroying end crystals`
+
+Bot searches for end crystals when it enters the End dimension.
+Once he finds a nearby end crystal, he goes to it and destroys it.
+
+
+---
+
 # Information Commands
 
 ## `inventory`
