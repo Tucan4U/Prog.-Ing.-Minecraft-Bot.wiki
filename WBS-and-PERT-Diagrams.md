@@ -53,7 +53,7 @@ All PERT diagrams and WBS documents are located in the [`docs/`](https://github.
 - **[Work Breakdown Structure (WBS)](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/Final-WBS-1.0.png)**
 - **[Overworld PERT](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-Overworld.png)**
 - **[Nether PERT](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-Nether.png)**
-- **[End PERT](../Docs/[PERT-End.md](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-End.png)**
+- **[End PERT](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/blob/master/Docs/PERT-End.png)**
 
 ---
 
