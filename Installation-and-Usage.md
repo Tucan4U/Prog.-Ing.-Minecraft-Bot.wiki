@@ -51,10 +51,10 @@ Bot should connect to the server and appear in the game.
 
 * The bot currently executes **specific tasks on command** or **partial autonomous runs**
 * Some specific tasks/functions can be triggered by command
-* Other tasks can be only executed as part of a bigger decision-making system -> Profile
+* Other tasks can only be executed as part of the behavior-tree profile system
 * For those you need to:
    * change profile based on the desired group of tasks
-   * start bot's BT with the command `start`
+   * start the bot's BT with the command `start`
 * For detailed functions check the page [Bot Functionalities](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/wiki/Bot-Functionalities)
 
 Example of current commands:
