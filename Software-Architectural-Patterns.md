@@ -100,6 +100,10 @@ The selected patterns are suitable because:
 
 ## Relation to Course Patterns
 
-From the architectural patterns discussed in the course, our project is most similar to layered architecture. The project is divided into clear responsibility-based layers: sensors collect world information, state stores shared data, score functions decide priorities, profiles combine behaviors, and nodes execute concrete actions.
+The project is most closely related to layered architecture, because the bot logic is separated into responsibility-based layers such as sensors, shared state, score functions, profiles, and behavior nodes.
 
-The Utility Selector also has a small similarity to the master-slave idea, because one central selector chooses which behavior node should execute. However, the project is not a strict master-slave architecture because the nodes are not separate processes or parallel workers; they are modular behavior components executed inside the same bot loop.
+The shared `state.js` object is also related to the data repository style mentioned in the course material, because different components communicate through shared stored data instead of directly depending on each other.
+
+The project is not a good fit for MVVM, because it does not have a graphical user interface with View and View-Model layers. It is also not a microservice architecture, because the bot runs as one application rather than multiple independently deployed services.
+
+Master-slave architecture is only loosely related. The Utility Selector acts as a central coordinator that chooses which behavior should run, but the behavior nodes are not separate parallel workers or threads. Because of that, the project should not be classified as a strict master-slave architecture.
