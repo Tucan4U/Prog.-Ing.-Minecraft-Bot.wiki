@@ -3,7 +3,7 @@
 ## Current Architecture (Behavior Tree-Based AI)
 
 We transitioned to a **Behavior Tree (BT)** system.
-The bot doesn't relay on a **sequential task flow**, but instead makes dynamic decision-making based on the active environment situation.
+The bot doesn't rely on a **sequential task flow**, but instead makes dynamic decision-making based on the active environment situation.
 
 ### Benefits:
 - Dynamic decision-making
@@ -28,7 +28,7 @@ The bot now reacts to:
 - not in every situation (YET!)
 
 Example:
-> When fighting a large number of Blazes, chances of _slowing down thought process_ are likely -> multiple plugins fighting over control (combat, healing, pathfinding)
+> When fighting a large number of Blazes, chances of _slowing down the decision-making process_ are likely -> multiple plugins fighting over control (combat, healing, pathfinding)
 
 ---
 
@@ -54,7 +54,7 @@ Example commands:
 
 > "Mine 64 diamonds" --> For a specific helper task
 
-> "Find nether Fortress" --> For a specific helper task
+> "Find Nether Fortress" --> For a specific helper task
 
 The bot will:
 - Progress through Overworld → Nether → End
