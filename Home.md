@@ -13,7 +13,7 @@ This project aims to develop a **self-sufficient Minecraft bot** capable of assi
 - [Code Profiling](Code-Profiling)
 - [Development Workflow](Development-Workflow)
 - [Installation and Usage](Installation-and-Usage)
-- [Object-Oriented Metrics](Object---Oriented-Metrics)
+- [Object-Oriented Metrics](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/wiki/Object%E2%80%90Oriented-Metrics)
 - [Software Architectural Patterns](https://github.com/Tucan4U/Prog.-Ing.-Minecraft-Bot/wiki/Software-Architectural-Patterns)
 - [System Design](System-Design)
 - [Work Breakdown Structure (WBS) and PERT Diagrams](WBS-and-PERT-Diagrams)
