@@ -7,7 +7,7 @@ A good architectural pattern is important because the Minecraft bot has to handl
 Without a clear structure, this logic would quickly become a large and difficult-to-maintain set of conditions. By using suitable architectural patterns, the project becomes easier to extend, debug, and understand. The patterns help separate decision-making, shared state, and concrete bot actions into smaller and more manageable parts.
 
 
-## The main patterns used in the project are:
+## Main Patterns Used in the Project
 
 - Layered Architecture
 - Behavior Tree
@@ -111,6 +111,7 @@ The selected patterns are suitable because:
 - Behavior Tree keeps actions modular and reusable.
 - Utility Selector allows dynamic priority selection.
 - Blackboard Pattern allows nodes to share information without being tightly coupled.
+- Layered Architecture separates responsibilities into clearer parts of the system.
 
 
 ## Relation to Course Patterns
