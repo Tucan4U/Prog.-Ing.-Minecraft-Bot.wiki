@@ -116,7 +116,7 @@ The selected patterns are suitable because:
 ## Relation to Course Patterns
 
 
-The project is most closely related to layered architecture, because responsibilities are separated into sensors, shared state, score functions, profiles, and behavior nodes.
+Besides the overall project structure, some individual parts of the project also have similarities to other architectural patterns.
 
 The Behavior Tree has a partial similarity to microservices only in the sense that complex behavior is split into smaller independent modules. However, it is not a real microservice architecture because the nodes are not separately deployed services and do not communicate over a network.
 
