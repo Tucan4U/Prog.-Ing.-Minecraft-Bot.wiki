@@ -17,7 +17,7 @@ Without a clear structure, this logic would quickly become a large and difficult
 
 ### Layered Architecture
 
-From the architectural patterns discussed in the course, our project is most similar to layered architecture. Related responsibilities are grouped into separate parts of the project.
+Our project does not strictly follow one specific architectural pattern, but it is most similar to layered architecture. Related responsibilities are grouped into separate parts of the project.
 
 The project can be viewed through the following layers:
 
