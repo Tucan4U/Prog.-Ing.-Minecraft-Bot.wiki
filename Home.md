@@ -10,7 +10,7 @@ This project aims to develop a **self-sufficient Minecraft bot** capable of assi
 
 - [Architecture Overview](Architecture-Overview)
 - [Bot Functionalities](Bot-Functionalities)
-- [Code Profiling Report](Code-Profiling)
+- [Code Profiling](Code-Profiling)
 - [Development Workflow](Development-Workflow)
 - [Installation and Usage](Installation-and-Usage)
 - [System Design](System-Design)
