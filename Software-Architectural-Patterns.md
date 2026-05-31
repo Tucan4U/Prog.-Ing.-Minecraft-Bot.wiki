@@ -8,9 +8,27 @@ Without a clear structure, this logic would quickly become a large and difficult
 
 ## The main patterns used in the project are:
 
+- Layered Architecture
 - Behavior Tree
 - Utility Selector
 - Blackboard Pattern
+
+### Layered Architecture
+
+From the architectural patterns discussed in the course, our project is most similar to layered architecture. Related responsibilities are grouped into separate parts of the project.
+
+The project can be viewed through the following layers:
+
+- `sensors/` collect information from the Minecraft world
+- `state.js` stores shared data used by different parts of the bot
+- `bt/scores/` decides which behavior has the highest priority
+- `bt/profiles/` combines smaller behaviors into larger mission flows
+- `bt/nodes/` executes concrete bot actions
+- `utils/` and `behaviors/` contain reusable helper logic
+- `index.js` initializes the bot, handles events, and runs the main loop
+
+This fits layered architecture because each layer has a clearer responsibility and higher-level behavior depends on lower-level functionality.
+
 
 ### Behavior Tree
 
