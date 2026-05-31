@@ -6,12 +6,14 @@ A good architectural pattern is important because the Minecraft bot has to handl
 
 Without a clear structure, this logic would quickly become a large and difficult-to-maintain set of conditions. By using suitable architectural patterns, the project becomes easier to extend, debug, and understand. The patterns help separate decision-making, shared state, and concrete bot actions into smaller and more manageable parts.
 
+
 ## The main patterns used in the project are:
 
 - Layered Architecture
 - Behavior Tree
 - Utility Selector
 - Blackboard Pattern
+
 
 ### Layered Architecture
 
@@ -49,6 +51,7 @@ The base behavior tree structure is implemented in `bt/behaviorTree.js`, where t
 
 For example, the pumpkin helmet behavior is built as a sequence/selector of smaller actions. The bot first checks if it already has a carved pumpkin, then tries to pick one up, then tries to mine an existing carved pumpkin, and only then tries to shear a normal pumpkin.
 
+
 ### Utility Selector
 
 The project also uses a Utility Selector. Each possible behavior has a score function, and the bot selects the behavior with the highest score.
@@ -66,6 +69,7 @@ Examples of score functions:
 
 This is useful because the bot can have multiple possible goals at the same time. For example, it may need to collect string, equip armor, locate the stronghold, activate the portal, or defend itself. Utility scores allow the bot to choose the most important action at that moment.
 
+
 ### Blackboard Pattern
 
 The project uses a shared `state.js` object, which acts as a blackboard. Different parts of the system read from and write to this shared state.
@@ -82,6 +86,7 @@ Examples of data stored in the blackboard:
 
 This allows one node to find information and another node to use it. For example, `FindBlockNode` can store a found block in `state.blockTarget`, and `MoveToBlockNode` can then use that same target to move toward it.
 
+
 ## Why These Patterns Fit the Project
 
 A Minecraft bot works in a constantly changing environment. Mobs can appear, items can drop, the bot can take damage, paths can become blocked, and the current objective can change.
@@ -91,6 +96,7 @@ The selected patterns are suitable because:
 - Behavior Tree keeps actions modular and reusable.
 - Utility Selector allows dynamic priority selection.
 - Blackboard Pattern allows nodes to share information without being tightly coupled.
+
 
 ## Relation to Course Patterns
 
