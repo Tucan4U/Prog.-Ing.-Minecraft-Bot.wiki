@@ -32,6 +32,21 @@ The project can be viewed through the following layers:
 This fits layered architecture because each layer has a clearer responsibility and higher-level behavior depends on lower-level functionality.
 
 
+### Layered View of the Bot Architecture
+
+
+```mermaid
+flowchart TD
+    A["Minecraft World"] --> B["Sensors<br/>worldSensors.js"]
+    B --> C["Shared State<br/>state.js"]
+    C --> D["Score Functions<br/>bt/scores"]
+    D --> E["Utility Selector<br/>utilitySelectorNode.js"]
+    E --> F["Behavior Profiles<br/>bt/profiles"]
+    F --> G["Behavior Nodes<br/>bt/nodes"]
+    G --> H["Mineflayer Actions<br/>move, dig, attack, equip, activate"]
+    H --> A
+```
+
 ### Behavior Tree
 
 The main architectural pattern in the project is the Behavior Tree. Instead of implementing the bot logic as one large chain of `if/else` statements, the behavior is split into smaller reusable nodes.
