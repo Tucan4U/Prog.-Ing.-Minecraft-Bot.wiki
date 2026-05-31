@@ -115,10 +115,12 @@ The selected patterns are suitable because:
 
 ## Relation to Course Patterns
 
-The project is most closely related to layered architecture, because the bot logic is separated into responsibility-based layers such as sensors, shared state, score functions, profiles, and behavior nodes.
+## Relation to Course Patterns
 
-The shared `state.js` object is also related to the data repository style mentioned in the course material, because different components communicate through shared stored data instead of directly depending on each other.
+The project is most closely related to layered architecture, because responsibilities are separated into sensors, shared state, score functions, profiles, and behavior nodes.
 
-The project is not a good fit for MVVM, because it does not have a graphical user interface with View and View-Model layers. It is also not a microservice architecture, because the bot runs as one application rather than multiple independently deployed services.
+The Behavior Tree has a partial similarity to microservices only in the sense that complex behavior is split into smaller independent modules. However, it is not a real microservice architecture because the nodes are not separately deployed services and do not communicate over a network.
 
-Master-slave architecture is only loosely related. The Utility Selector acts as a central coordinator that chooses which behavior should run, but the behavior nodes are not separate parallel workers or threads. Because of that, the project should not be classified as a strict master-slave architecture.
+The Utility Selector has a partial similarity to the master-slave idea. The selector acts as a central coordinator that chooses which behavior node should run, while the nodes act as smaller task units. However, it is not a strict master-slave architecture because the nodes are executed inside the same bot loop and are not parallel workers.
+
+The shared `state.js` object is closest to the Blackboard Pattern. It is also related to the Data Repository style, because different parts of the bot communicate through shared stored data.
