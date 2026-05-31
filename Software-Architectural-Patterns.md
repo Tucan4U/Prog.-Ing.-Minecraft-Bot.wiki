@@ -36,7 +36,7 @@ This fits layered architecture because each layer has a clearer responsibility a
 
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Minecraft World"] --> B["Sensors<br/>worldSensors.js"]
     B --> C["Shared State<br/>state.js"]
     C --> D["Score Functions<br/>bt/scores"]
