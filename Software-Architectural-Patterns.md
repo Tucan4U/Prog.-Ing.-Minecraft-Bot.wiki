@@ -115,7 +115,6 @@ The selected patterns are suitable because:
 
 ## Relation to Course Patterns
 
-## Relation to Course Patterns
 
 The project is most closely related to layered architecture, because responsibilities are separated into sensors, shared state, score functions, profiles, and behavior nodes.
 
