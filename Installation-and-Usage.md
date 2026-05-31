@@ -33,11 +33,39 @@ const bot = mineflayer.createBot({
 })
 ```
 
-4. **Start Minecraft server**
+4. **Fix the bot's movement (Pathfinder)**:
+The fix must be made in this file: `node_modules\mineflayer\lib\plugins\entities.js`
+
+In that file make the following changes on line **274**
+
+```js
+    let notchVel
+    // this feature is outdated. # bot.supportFeature('entityVelocityIsLpVec3')
+    if (packet.velocity) {
+      notchVel = new Vec3(packet.velocity.x, packet.velocity.y, packet.velocity.z)
+    } else {
+      notchVel = new Vec3(packet.velocityX, packet.velocityY, packet.velocityZ)
+    }
+```
+
+...and on line **291**
+
+```js
+    const entity = fetchEntity(packet.entityId)
+    let notchVel
+    // this feature is outdated. # bot.supportFeature('entityVelocityIsLpVec3')
+    if (packet.velocity) {
+      notchVel = new Vec3(packet.velocity.x, packet.velocity.y, packet.velocity.z)
+    } else {
+      notchVel = new Vec3(packet.velocityX, packet.velocityY, packet.velocityZ)
+    }
+```
+
+5. **Start Minecraft server**
 * Start your Minecraft server and **open it to LAN**, or 
 * Run a dedicated server on `localhost:25565`
 
-5. **Start the bot**
+6. **Start the bot**
 
 ```bash
 node index.js
